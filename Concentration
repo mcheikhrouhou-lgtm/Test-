@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concentrations, dilutions et digestion</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap">
+<style>
+:root{--bg:#f4f8f6;--surf:#fff;--ink:#15302b;--mut:#587068;--line:#d3dedb;--acc:#0f7b6c;--onacc:#fff;--hot:#d9482b;--soln:#2f93c2;--ok:#1b6e3a;--okbg:#e2f3e7;--bad:#a8281f;--badbg:#fbe5e2;--organ:#f3d3ca;--organ2:#f0b8a9;
+color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--surf:#172925;--ink:#e6f1ed;--mut:#9ab3ab;--line:#2c4540;--acc:#45c7b0;--onacc:#07211c;--hot:#ff8a6b;--soln:#5db8e6;--ok:#7fdc9f;--okbg:#17372a;--bad:#ff9d94;--badbg:#42201d;--organ:#5a3a34;--organ2:#8a4f42}}
+:root[data-theme="dark"]{--bg:#0f1c19;--surf:#172925;--ink:#e6f1ed;--mut:#9ab3ab;--line:#2c4540;--acc:#45c7b0;--onacc:#07211c;--hot:#ff8a6b;--soln:#5db8e6;--ok:#7fdc9f;--okbg:#17372a;--bad:#ff9d94;--badbg:#42201d;--organ:#5a3a34;--organ2:#8a4f42}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.2;margin:0 0 .5rem}
+h1{font-size:clamp(1.6rem,4vw,2.3rem)}h2{font-size:1.4rem}h3{font-size:1.1rem}
+main,header{max-width:980px;margin:0 auto;padding:1rem}
+header p{color:var(--mut);margin:.25rem 0 0;max-width:62ch}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:1rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--line);background:var(--surf);color:var(--ink);padding:.45rem .9rem}
+button:focus-visible,input:focus-visible,svg [tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff;font-weight:600}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+label{display:block;margin:.6rem 0 .1rem;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.big{font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;font-weight:700;color:var(--acc)}
+.formula{background:var(--bg);border-left:4px solid var(--acc);padding:.5rem .8rem;border-radius:4px;margin:.5rem 0;overflow-x:auto}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+input[type=text]{font:inherit;padding:.5rem;width:9rem;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fb{padding:.7rem;border-radius:8px;margin-top:.7rem}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.no{background:var(--badbg);color:var(--bad)}
+.fact{font-size:.92rem;color:var(--mut);border-top:1px dashed var(--line);margin-top:.8rem;padding-top:.5rem}
+.tube{height:120px;width:56px;border:3px solid var(--ink);border-top:none;border-radius:0 0 14px 14px;overflow:hidden;display:flex;align-items:flex-end;background:transparent}
+.tube i{display:block;width:100%;background:var(--soln)}
+.organ{fill:var(--organ);stroke:var(--hot);stroke-width:2;cursor:pointer}
+.organ.sel{fill:var(--organ2);stroke-width:4}
+.tubeo{fill:none;stroke:var(--organ);stroke-width:12;stroke-linecap:round;stroke-linejoin:round;cursor:pointer}
+.tubeo.sel{stroke:var(--organ2)}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0}
+.score{margin-left:auto;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}td,th{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<h1>🧪 Concentration, dilution et digestion</h1>
+<p>Apprends à calculer des concentrations en g/L et en % m/V, à diluer une solution, puis découvre où ces notions servent dans ton système digestif.</p>
+<nav id="nav">
+<button data-t="decouvrir">1. Découvrir</button>
+<button data-t="exercices">2. S’exercer</button>
+<button data-t="digestion">3. Digestion</button>
+</nav>
+</header>
+<main>
+
+<section id="decouvrir">
+<div class="card">
+<h2>La concentration : combien de soluté dans la solution ?</h2>
+<p>Un <b>soluté</b> (sel, sucre, enzyme…) est dissous dans un <b>solvant</b> (souvent l’eau). Plus il y a de soluté pour un même volume, plus la solution est concentrée. Bouge les curseurs et observe.</p>
+<div class="grid">
+<div>
+<svg viewBox="0 0 200 240" width="100%" style="max-height:300px" role="img" aria-label="Bécher contenant une solution">
+<path d="M40 20 L40 210 Q40 225 55 225 L145 225 Q160 225 160 210 L160 20" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<rect id="water" x="42" width="116" fill="var(--soln)"/>
+<g id="dots" fill="var(--hot)"></g>
+<text x="100" y="12" text-anchor="middle" font-size="12" fill="var(--mut)" id="vlabel"></text>
+</svg>
+</div>
+<div>
+<label for="m">Masse de soluté : <span id="mv"></span> g</label>
+<input type="range" id="m" min="0" max="40" step="0.5" value="10">
+<label for="v">Volume de solution : <span id="vv"></span> mL</label>
+<input type="range" id="v" min="100" max="1000" step="50" value="500">
+<div class="formula">C (g/L) = masse (g) ÷ volume (L)</div>
+<div class="big" id="cgl"></div>
+<div class="formula">% m/V = masse (g) pour 100 mL de solution</div>
+<div class="big" id="cpct"></div>
+<p id="steps" style="color:var(--mut);font-size:.92rem"></p>
+</div>
+</div>
+<p><b>À retenir :</b> % m/V = C (g/L) ÷ 10. Par exemple, 9 g/L = 0,9 % m/V (c’est la concentration du sérum physiologique).</p>
+</div>
+
+<div class="card">
+<h2>La dilution : ajouter du solvant</h2>
+<p>Quand on ajoute de l’eau, la quantité de soluté ne change pas, mais elle est répartie dans plus de volume : la concentration diminue.</p>
+<div class="grid">
+<div>
+<label for="c1">Concentration de départ C₁ : <span id="c1v"></span> g/L</label>
+<input type="range" id="c1" min="20" max="100" step="10" value="80">
+<label for="v1">Volume prélevé V₁ : <span id="v1v"></span> mL</label>
+<input type="range" id="v1" min="10" max="100" step="10" value="50">
+<label for="v2">Volume final V₂ : <span id="v2v"></span> mL</label>
+<input type="range" id="v2" min="100" max="500" step="50" value="200">
+<div class="formula">C₁ × V₁ = C₂ × V₂</div>
+</div>
+<div>
+<div class="row" style="align-items:flex-end;gap:1.5rem">
+<div><div class="tube"><i id="t1"></i></div><small>Avant</small></div>
+<div><div class="tube" style="height:120px"><i id="t2"></i></div><small>Après</small></div>
+</div>
+<p class="big" id="c2"></p>
+<p id="fd" style="color:var(--mut)"></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="exercices" hidden>
+<div class="card">
+<h2>Entraîne-toi</h2>
+<div class="chips" id="cats">
+<button data-c="all" class="on">Tout mélangé</button>
+<button data-c="gl">Calculer des g/L</button>
+<button data-c="pct">% m/V</button>
+<button data-c="dil">Dilution</button>
+</div>
+<p id="qtxt" style="font-size:1.1rem"></p>
+<div class="row">
+<input type="text" id="ans" inputmode="decimal" aria-label="Ta réponse" autocomplete="off">
+<b id="qunit"></b>
+<button class="go" id="check">Vérifier</button>
+<button id="hint">Indice</button>
+<button id="next">Question suivante</button>
+<span class="score" id="score"></span>
+</div>
+<div id="fb" role="status"></div>
+<div class="fact" id="fact"></div>
+</div>
+<div class="card">
+<h3>Aide-mémoire</h3>
+<table>
+<tr><th>Notion</th><th>Formule</th><th>Unités</th></tr>
+<tr><td>Concentration</td><td>C = m ÷ V</td><td>g/L (V en litres : 250 mL = 0,25 L)</td></tr>
+<tr><td>Pourcentage</td><td>% m/V = m ÷ V × 100</td><td>g pour 100 mL</td></tr>
+<tr><td>Passage</td><td>g/L ÷ 10 = % m/V</td><td>5 g/L = 0,5 %</td></tr>
+<tr><td>Dilution</td><td>C₁V₁ = C₂V₂</td><td>V₁ et V₂ dans la même unité</td></tr>
+</table>
+</div>
+</section>
+
+<section id="digestion" hidden>
+<div class="card">
+<h2>Le système digestif</h2>
+<p>Clique sur un organe pour voir son rôle et les enzymes qui y travaillent. Une <b>enzyme</b> est une protéine qui accélère la transformation d’un nutriment en molécules plus petites.</p>
+<div class="grid">
+<div>
+<svg viewBox="0 0 240 370" width="100%" style="max-height:440px" role="group" aria-label="Schéma du système digestif">
+<ellipse class="organ" data-o="bouche" cx="120" cy="24" rx="30" ry="15" tabindex="0" role="button" aria-label="Bouche"/>
+<rect class="organ" data-o="oesophage" x="113" y="40" width="14" height="70" rx="7" tabindex="0" role="button" aria-label="Œsophage"/>
+<path class="organ" data-o="foie" d="M30 112 C60 92 110 100 114 128 C114 158 70 168 44 152 C22 142 20 124 30 112Z" tabindex="0" role="button" aria-label="Foie"/>
+<path class="organ" data-o="estomac" d="M122 108 C170 100 192 134 176 164 C160 194 124 186 120 160 C118 138 122 126 118 112Z" tabindex="0" role="button" aria-label="Estomac"/>
+<ellipse class="organ" data-o="vesicule" cx="96" cy="164" rx="8" ry="12" tabindex="0" role="button" aria-label="Vésicule biliaire"/>
+<path class="organ" data-o="pancreas" d="M84 206 C110 192 150 194 178 206 C150 222 110 224 84 206Z" tabindex="0" role="button" aria-label="Pancréas"/>
+<polyline class="tubeo" data-o="intestin-grele" points="92,244 148,244 92,262 148,262 92,280 148,280 92,298 148,298 92,316" tabindex="0" role="button" aria-label="Intestin grêle" style="stroke-width:9"/>
+<path class="tubeo" data-o="gros-intestin" d="M64 330 L64 234 L176 234 L176 330" tabindex="0" role="button" aria-label="Gros intestin" style="stroke-width:14"/>
+</svg>
+</div>
+<div>
+<div class="chips" id="oChips"></div>
+<div id="oInfo" class="card" style="margin:0"></div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Teste-toi</h2>
+<p id="dq" style="font-size:1.08rem"></p>
+<div class="chips" id="dopts"></div>
+<div id="dfb" role="status"></div>
+<div class="row"><button id="dnext">Question suivante</button><span class="score" id="dscore"></span></div>
+</div>
+
+<div class="card">
+<h2>Concentration et digestion</h2>
+<p>Ces notions servent aussi au laboratoire pour étudier la digestion : on prépare des solutions d’enzymes et d’acide à des concentrations précises (voir l’onglet S’exercer, qui utilise ces substances).</p>
+</div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>(Math.round(n*1000)/1000).toLocaleString("fr-CA",{maximumFractionDigits:3});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- Onglets ---------- */
+function show(t){
+  if(!["decouvrir","exercices","digestion"].includes(t))t="decouvrir";
+  $$("main>section").forEach(s=>s.hidden=s.id!==t);
+  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(location.hash!=="#"+t)history.replaceState(null,"","#"+t);
+}
+$$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+
+/* ---------- Bécher ---------- */
+const seeds=Array.from({length:60},(_,i)=>[(Math.sin(i*12.9898)*43758.5453)%1,(Math.sin(i*78.233)*12345.678)%1].map(x=>Math.abs(x)));
+function beaker(){
+  const m=+$("#m").value,v=+$("#v").value;
+  $("#mv").textContent=fmt(m);$("#vv").textContent=v;
+  const c=m/(v/1000),h=195*v/1000;
+  const w=$("#water");w.setAttribute("y",223-h);w.setAttribute("height",h);
+  w.setAttribute("fill-opacity",Math.min(.75,.15+c/200));
+  const n=Math.round(m/40*60);
+  $("#dots").innerHTML=seeds.slice(0,n).map(([a,b])=>`<circle cx="${48+a*104}" cy="${223-6-b*(h-12)}" r="2.6"/>`).join("");
+  $("#vlabel").textContent=v+" mL";
+  $("#cgl").textContent=fmt(c)+" g/L";
+  $("#cpct").textContent=fmt(c/10)+" % m/V";
+  $("#steps").textContent=`${fmt(m)} g ÷ ${fmt(v/1000)} L = ${fmt(c)} g/L, soit ${fmt(c/10)} g pour 100 mL.`;
+}
+function dilut(){
+  const c1=+$("#c1").value,v1=+$("#v1").value,v2=+$("#v2").value;
+  $("#c1v").textContent=c1;$("#v1v").textContent=v1;$("#v2v").textContent=v2;
+  const c2=c1*v1/v2;
+  $("#t1").style.height="100%";$("#t1").style.opacity=Math.min(1,.15+c1/110);
+  $("#t2").style.height="100%";$("#t2").style.opacity=Math.min(1,.15+c2/110);
+  $("#c2").textContent="C₂ = "+fmt(c2)+" g/L";
+  $("#fd").textContent=`${c1} × ${v1} ÷ ${v2} = ${fmt(c2)} g/L. Facteur de dilution : ${fmt(v2/v1)} (on a ajouté ${v2-v1} mL d’eau).`;
+}
+["m","v"].forEach(i=>$("#"+i).oninput=beaker);["c1","v1","v2"].forEach(i=>$("#"+i).oninput=dilut);
+
+/* ---------- Exercices ---------- */
+const subs=[
+{n:"bicarbonate de sodium (NaHCO₃)",f:"Le pancréas libère du bicarbonate dans l’intestin pour neutraliser l’acide venu de l’estomac."},
+{n:"glucose",f:"Le glucose, issu de la digestion de l’amidon, est absorbé par l’intestin grêle et passe dans le sang."},
+{n:"chlorure d’hydrogène (HCl)",f:"L’estomac sécrète de l’acide chlorhydrique : le pH ≈ 2 active la pepsine."},
+{n:"sels biliaires",f:"La bile, fabriquée par le foie, émulsionne les lipides pour faciliter leur digestion."},
+{n:"amylase",f:"L’amylase salivaire commence à digérer l’amidon dès la bouche."},
+{n:"pepsine",f:"La pepsine digère les protéines dans l’estomac."},
+{n:"trypsine",f:"La trypsine, produite par le pancréas, digère les protéines dans l’intestin grêle."},
+{n:"lipase",f:"La lipase pancréatique digère les lipides en acides gras et glycérol."}];
+let cat="all",Q=null,sc=0,tot=0;
+const gens={
+gl(){const s=pick(subs),C=pick([5,8,10,12,20,25,40]),V=pick([100,250,500,1000]),m=C*V/1000;
+ return{t:`On dissout ${fmt(m)} g de ${s.n} dans ${V} mL de solution. Quelle est la concentration en g/L ?`,a:C,u:"g/L",f:s.f,
+ s:`V = ${V} mL = ${fmt(V/1000)} L. C = ${fmt(m)} ÷ ${fmt(V/1000)} = ${fmt(C)} g/L.`,h:"C = m ÷ V, avec V en litres."}},
+pct1(){const s=pick(subs),C=pick([5,9,15,20,30,45,60]);
+ return{t:`Une solution de ${s.n} a une concentration de ${C} g/L. Quelle est sa concentration en % m/V ?`,a:C/10,u:"% m/V",f:s.f,
+ s:`% m/V = g/L ÷ 10 = ${C} ÷ 10 = ${fmt(C/10)} % m/V (${fmt(C/10)} g pour 100 mL).`,h:"Combien de g pour 100 mL ? Divise les g/L par 10."}},
+pct2(){const s=pick(subs),p=pick([0.5,0.9,2,5,10]),V=pick([100,200,250,500]);
+ return{t:`On veut préparer ${V} mL d’une solution de ${s.n} à ${fmt(p)} % m/V. Quelle masse de soluté faut-il peser ?`,a:p*V/100,u:"g",f:s.f,
+ s:`${fmt(p)} % m/V = ${fmt(p)} g par 100 mL. Pour ${V} mL : ${fmt(p)} × ${V} ÷ 100 = ${fmt(p*V/100)} g.`,h:"Un % m/V indique les g dans 100 mL."}},
+dil1(){const s=pick(subs),k=pick([2,4,5,10]),C2=pick([5,10,20]),V2=pick([100,200,250,500]),C1=C2*k;
+ return{t:`Tu as une solution mère de ${s.n} à ${C1} g/L. Tu veux ${V2} mL de solution diluée à ${C2} g/L. Quel volume de solution mère dois-tu prélever (en mL) ?`,a:V2/k,u:"mL",f:s.f,
+ s:`C₁V₁ = C₂V₂ → V₁ = C₂ × V₂ ÷ C₁ = ${C2} × ${V2} ÷ ${C1} = ${fmt(V2/k)} mL. Ensuite, complète avec de l’eau jusqu’à ${V2} mL.`,h:"Utilise C₁V₁ = C₂V₂ et isole V₁."}},
+dil2(){const s=pick(subs),C1=pick([20,40,50,80,100]),V1=pick([10,20,25,50]),k=pick([2,4,5,10]),V2=V1*k;
+ return{t:`On prélève ${V1} mL d’une solution de ${s.n} à ${C1} g/L et on complète avec de l’eau jusqu’à ${V2} mL. Quelle est la nouvelle concentration (g/L) ?`,a:C1/k,u:"g/L",f:s.f,
+ s:`C₂ = C₁ × V₁ ÷ V₂ = ${C1} × ${V1} ÷ ${V2} = ${fmt(C1/k)} g/L (facteur de dilution ${k}).`,h:"C₂ = C₁ × V₁ ÷ V₂."}}};
+const groups={all:Object.keys(gens),gl:["gl"],pct:["pct1","pct2"],dil:["dil1","dil2"]};
+function newQ(){
+  Q=gens[pick(groups[cat])]();
+  $("#qtxt").textContent=Q.t;$("#qunit").textContent=Q.u;
+  $("#ans").value="";$("#ans").disabled=false;$("#fb").innerHTML="";$("#fact").textContent="";$("#ans").focus({preventScroll:true});
+  Q.done=false;
+}
+function check(){
+  if(Q.done)return;
+  const v=parseFloat($("#ans").value.replace(",",".").replace(/\s/g,""));
+  if(isNaN(v)){$("#fb").innerHTML='<div class="fb no">Écris un nombre (par exemple 12,5).</div>';return}
+  const ok=Math.abs(v-Q.a)<=Q.a*0.01+0.0005;
+  Q.done=true;tot++;if(ok)sc++;
+  $("#fb").innerHTML=ok?`<div class="fb ok"><b>Bravo !</b> ${Q.s}</div>`:`<div class="fb no"><b>Pas tout à fait.</b> La bonne réponse est ${fmt(Q.a)} ${Q.u}.<br>${Q.s}</div>`;
+  $("#fact").textContent="🔬 Lien avec la digestion : "+Q.f;
+  $("#score").textContent=`Score : ${sc} / ${tot}`;
+}
+$("#check").onclick=check;$("#next").onclick=newQ;
+$("#ans").onkeydown=e=>{if(e.key==="Enter")Q.done?newQ():check()};
+$("#hint").onclick=()=>{$("#fb").innerHTML=`<div class="fb ok">Indice : ${Q.h}</div>`};
+$$("#cats button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;$$("#cats button").forEach(x=>x.classList.toggle("on",x===b));newQ()});
+
+/* ---------- Digestion ---------- */
+const O={
+bouche:{n:"Bouche",r:"Broie les aliments (mastication) et commence la digestion de l’amidon.",e:[["Amylase salivaire","amidon","maltose"]],x:"pH ≈ 7 (neutre)"},
+oesophage:{n:"Œsophage",r:"Conduit les aliments vers l’estomac grâce à des contractions (péristaltisme).",e:[],x:"Aucune digestion chimique."},
+estomac:{n:"Estomac",r:"Brasse les aliments avec le suc gastrique et digère les protéines.",e:[["Pepsine","protéines","peptides"]],x:"Acide chlorhydrique : pH ≈ 2, soit environ 3,65 g/L de HCl pour une solution à 0,1 mol/L."},
+foie:{n:"Foie",r:"Fabrique la bile, qui émulsionne les lipides en fines gouttelettes.",e:[],x:"La bile n’est pas une enzyme : elle aide la lipase à agir."},
+vesicule:{n:"Vésicule biliaire",r:"Stocke la bile et la libère dans le duodénum.",e:[],x:"Aucune enzyme."},
+pancreas:{n:"Pancréas",r:"Sécrète le suc pancréatique (enzymes et bicarbonate) dans le duodénum.",e:[["Amylase pancréatique","amidon","maltose"],["Trypsine","protéines","peptides"],["Lipase pancréatique","lipides","acides gras et glycérol"]],x:"Le bicarbonate neutralise l’acidité du chyme (pH ≈ 8)."},
+"intestin-grele":{n:"Intestin grêle",r:"Termine la digestion et absorbe les nutriments dans le sang et la lymphe.",e:[["Maltase","maltose","glucose"],["Peptidases","peptides","acides aminés"],["Lactase","lactose","glucose et galactose"]],x:"Les villosités augmentent la surface d’absorption."},
+"gros-intestin":{n:"Gros intestin",r:"Absorbe l’eau et les sels minéraux et forme les selles.",e:[],x:"Aucune enzyme digestive."}};
+const ids=Object.keys(O);
+$("#oChips").innerHTML=ids.map(i=>`<button data-o="${i}">${O[i].n}</button>`).join("");
+function sel(id){
+  $$("[data-o]").forEach(e=>e.classList.toggle("sel",e.dataset.o===id));
+  const o=O[id];
+  $("#oInfo").innerHTML=`<h3>${o.n}</h3><p>${o.r}</p>`+(o.e.length?`<table><tr><th>Enzyme</th><th>Digère</th><th>Produit</th></tr>${o.e.map(e=>`<tr><td><b>${e[0]}</b></td><td>${e[1]}</td><td>${e[2]}</td></tr>`).join("")}</table>`:"")+`<p style="color:var(--mut);font-size:.92rem">${o.x}</p>`;
+}
+let dmode="explore",dAns=null,dsc=0,dtot=0;
+function organClick(id){if(dmode==="click"&&!dAns.done){answerD(id)}else sel(id)}
+$$("[data-o]").forEach(e=>{e.addEventListener("click",()=>organClick(e.dataset.o));
+  e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();organClick(e.dataset.o)}})});
+const enz=ids.flatMap(i=>O[i].e.map(e=>({n:e[0],s:e[1],o:i})));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function newD(){
+  const t=pick(["org","sub","role","click"]);let q,opts,ans;
+  if(t==="org"){const e=pick(enz);q=`Quel organe produit ou contient l’enzyme « ${e.n} » ?`;ans=e.o;opts=shuffle([e.o,...shuffle(ids.filter(i=>i!==e.o)).slice(0,3)]);}
+  else if(t==="sub"){const e=pick(enz);q=`Quelle enzyme digère ${e.s} dans le(s) organe(s) suivant(s) : ${O[e.o].n} ?`;ans=e.n;opts=shuffle([e.n,...shuffle(enz.filter(x=>x.s!==e.s).map(x=>x.n)).slice(0,3)]);}
+  else if(t==="role"){const i=pick(ids);q=`Quel organe a ce rôle ? « ${O[i].r} »`;ans=i;opts=shuffle([i,...shuffle(ids.filter(x=>x!==i)).slice(0,3)]);}
+  else{const i=pick(ids);q=`Clique sur le schéma : où se trouve ${O[i].n.toLowerCase().startsWith("œ")||/^[aeiouéh]/i.test(O[i].n)?"l’":"le/la "}${O[i].n} ?`;ans=i;opts=[];}
+  dmode=t==="click"?"click":"quiz";dAns={a:ans,done:false,t};
+  $("#dq").textContent=q;$("#dfb").innerHTML="";
+  $("#dopts").innerHTML=opts.map(o=>`<button data-a="${o}">${O[o]?O[o].n:o}</button>`).join("");
+  $$("#dopts button").forEach(b=>b.onclick=()=>answerD(b.dataset.a));
+}
+function answerD(a){
+  if(dAns.done)return;dAns.done=true;dtot++;
+  const ok=a===dAns.a,nm=O[dAns.a]?O[dAns.a].n:dAns.a;
+  if(ok)dsc++;
+  $("#dfb").innerHTML=ok?`<div class="fb ok"><b>Exact !</b> ${nm}.</div>`:`<div class="fb no">Pas tout à fait. Bonne réponse : <b>${nm}</b>.</div>`;
+  $("#dscore").textContent=`Score : ${dsc} / ${dtot}`;
+  if(dmode==="click")sel(dAns.a);
+}
+$("#dnext").onclick=newD;
+$$("#oChips button").forEach(b=>b.onclick=()=>sel(b.dataset.o));
+
+/* ---------- Démarrage ---------- */
+beaker();dilut();newQ();sel("estomac");newD();
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
